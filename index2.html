@@ -1,0 +1,514 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <title>ZenFlow - Premium Mindful Experience</title>
+    <meta name="description" content="Welcoming studio space with flexible online class slot bookings, certified instructor-led flows, and wellness tracking.">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/heroes.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', t);
+            var d = localStorage.getItem('dir') || 'ltr';
+            document.documentElement.setAttribute('dir', d);
+        })();
+    </script>
+    <script src="assets/js/heroes.js" defer></script>
+    <style>
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            padding: 60px 5%;
+            border-radius: var(--radius);
+        }
+
+        .stat-item h2 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .dashboard-mockup {
+            background: var(--card);
+            border: 8px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            max-width: min(100%, 560px);
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .mock-sidebar {
+            width: 60px;
+            background: var(--bg-alt);
+            height: 100%;
+            position: absolute;
+            left: 0;
+            border-right: 1px solid var(--border);
+        }
+
+        .mock-content {
+            padding: 40px 40px 40px 100px;
+            min-height: 400px;
+        }
+
+        .mock-charts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .mock-chart {
+            height: 100px;
+            background: var(--border);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mock-bar {
+            position: absolute;
+            bottom: 0;
+                text-align: center;
+                margin: 0 auto;
+                order: 1;
+            }
+
+            .split-hero .hero-image {
+                order: 2;
+            }
+        }
+
+        /* HOME2 — Feature Section */
+        .why-hydro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .why-hydro-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 200px 200px;
+            gap: 14px;
+        }
+
+        .why-hydro-images img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: block;
+        }
+
+        .why-hydro-images img:first-child {
+            grid-row: span 2;
+            height: 100%;
+        }
+
+        .why-hydro-content h2 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .why-hydro-content .section-lead {
+            color: var(--text-muted, #888);
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+
+        .why-feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .why-feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .why-feature-icon {
+            flex-shrink: 0;
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: var(--secondary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .why-feature-body h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+
+        .why-feature-body p {
+            font-size: 0.9rem;
+            color: var(--text-muted, #888);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* HOME2 Fixes */
+        @media (max-width: 1024px) {
+            .card-grid--three .card img {
+                aspect-ratio: 16 / 10 !important;
+                object-fit: cover !important;
+                height: auto !important;
+            }
+
+            .card-grid--three .card .card-content div[style*="display: flex"] {
+                gap: 6px !important;
+            }
+
+            .why-hydro {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .card .card-content {
+                text-align: center;
+            }
+
+            .card-grid--three .card img {
+                aspect-ratio: 16 / 10 !important;
+                object-fit: cover !important;
+            }
+
+            .why-hydro {
+                grid-template-columns: 1fr;
+            }
+
+            .why-hydro-images {
+                grid-template-rows: 160px 160px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            <i class="fas fa-spa"></i>
+            <span>ZenFlow</span>
+        </a>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index2.html">Home2</a></li>
+                <li><a href="products.html">Yoga Styles</a></li>
+                <li><a href="about.html">Our Studio</a></li>
+                <li><a href="applications.html">Wellness Programs</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <a href="login.html" class="icon-btn" title="Profile / Login">
+                <i class="fas fa-user"></i>
+            </a>
+            <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="icon-btn" id="rtl-toggle" title="Toggle RTL">
+                <i class="fas fa-right-left"></i>
+            </button>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" type="button">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Redesigned Page 1 Home Hero: 50/50 Immersive Split Hero -->
+        <section class="home-hero-split">
+            <div class="home-hero-split__content">
+                <h1 class="home-hero-split__title">Embrace Harmony &amp; Inner Peace</h1>
+                <p class="home-hero-split__description">Welcoming studio space with flexible online class slot bookings, certified instructor-led flows, and wellness tracking.</p>
+                <div class="home-hero-split__ctas">
+                    <a href="products.html" class="btn btn-primary">Explore Classes</a>
+                    <a href="#why-yoga" class="btn btn-secondary">See Why Choose Us</a>
+                </div>
+            </div>
+            <div class="home-hero-split__visual">
+                <div class="home-hero-split__shape-bg"></div>
+                <div class="home-hero-split__image-container">
+                    <div class="home-hero-split__frame">
+                        <img src="assets/images/hero-split.png" alt="Yoga Studio Space" class="home-hero-split__image">
+                    </div>
+                    <div class="home-hero-split__badge">
+                        <h4>10k+</h4>
+                        <p>Mindful Members</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section>
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h2>10k+</h2>
+                        <p>Mindful Members</p>
+                    </div>
+                    <div class="stat-item">
+                        <h2>50k+</h2>
+                        <p>Classes Booked</p>
+                    </div>
+                    <div class="stat-item">
+                        <h2>98%</h2>
+                        <p>Practice Consistency</p>
+                    </div>
+                    <div class="stat-item">
+                        <h2>24/7</h2>
+                        <p>Member Booking Access</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose ZenFlow -->
+        <section id="why-yoga" style="background-color: var(--bg-alt);">
+            <div class="container">
+                <div class="why-hydro">
+
+                    <!-- Mosaic Image Grid -->
+                    <div class="why-hydro-images">
+                        <img src="assets/images/hero-bg.png"
+                            alt="Yoga flow session" loading="lazy">
+                        <img src="assets/images/soundbath.png"
+                            alt="Meditation & Sound Bath" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=800&q=80"
+                            alt="Stretching & Alignment" loading="lazy">
+                    </div>
+
+                    <!-- Feature List -->
+                    <div class="why-hydro-content">
+                        <h2>Why Practice With <span style="color: var(--secondary);">ZenFlow?</span></h2>
+                        <p class="section-lead">Yoga is a holistic path to physical strength, emotional clarity, and lifelong posture restoration. Here is why our members love practicing with us.</p>
+
+                        <div class="why-feature-list">
+                            <div class="why-feature-item">
+                                <div class="why-feature-icon"><i class="fas fa-heartbeat"></i></div>
+                                <div class="why-feature-body">
+                                    <h4>Stress &amp; Anxiety Relief</h4>
+                                    <p>Guided breathwork and mindful postures help calm the nervous system and clear mental fatigue.</p>
+                                </div>
+                            </div>
+                            <div class="why-feature-item">
+                                <div class="why-feature-icon"><i class="fas fa-child"></i></div>
+                                <div class="why-feature-body">
+                                    <h4>Core Strength &amp; Flexibility</h4>
+                                    <p>Balanced flow sequences strengthen muscle tone, protect joints, and enhance body alignment.</p>
+                                </div>
+                            </div>
+                            <div class="why-feature-item">
+                                <div class="why-feature-icon"><i class="fas fa-user-check"></i></div>
+                                <div class="why-feature-body">
+                                    <h4>Certified Experienced Teachers</h4>
+                                    <p>Our instructors personalize modifications for all skill levels, from beginners to advanced yogis.</p>
+                                </div>
+                            </div>
+                            <div class="why-feature-item">
+                                <div class="why-feature-icon"><i class="fas fa-calendar-alt"></i></div>
+                                <div class="why-feature-body">
+                                    <h4>Easy Slot Booking by Style</h4>
+                                    <p>Select your favorite style (Vinyasa, Hatha, Yin) and instructor slot seamlessly via member login.</p>
+                                </div>
+                            </div>
+                            <div class="why-feature-item">
+                                <div class="why-feature-icon"><i class="fas fa-award"></i></div>
+                                <div class="why-feature-body">
+                                    <h4>Practice Consistency Tracking</h4>
+                                    <p>Review attendance history, check membership renewal dates, and celebrate monthly milestones.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Signature Classes & Programs -->
+        <section>
+            <div class="container">
+                <h2 class="section-title text-center">Signature Classes &amp; Programs</h2>
+                <div class="card-grid card-grid--three">
+                    <!-- Class 1 -->
+                    <div class="card">
+                        <img src="assets/images/vinyasa.png" alt="Vinyasa Flow">
+                        <div class="card-content">
+                            <h3>Vinyasa Flow Session</h3>
+                            <p style="color: var(--secondary); font-weight: 700; font-size: 1.2rem;">$25.00 / Session</p>
+                            <p>Dynamic movement synchronized with breath to build core strength and vitality.</p>
+                            <div class="product-card-actions">
+                                <a href="products.html" class="btn btn-primary">Book Slot</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Class 2 -->
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=800&q=80" alt="Serene Hatha Yoga">
+                        <div class="card-content">
+                            <h3>Serene Hatha Yoga</h3>
+                            <p style="color: var(--secondary); font-weight: 700; font-size: 1.2rem;">$22.00 / Session</p>
+                            <p>Gentle posture holds and mindful alignment for posture, flexibility, and calm.</p>
+                            <div class="product-card-actions">
+                                <a href="products.html" class="btn btn-primary">Book Slot</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Class 3 -->
+                    <div class="card">
+                        <img src="assets/images/soundbath.png" alt="Yin Yoga & Sound Bath">
+                        <div class="card-content">
+                            <h3>Yin Yoga &amp; Sound Bath</h3>
+                            <p style="color: var(--secondary); font-weight: 700; font-size: 1.2rem;">$30.00 / Session</p>
+                            <p>Deep connective tissue stretches accompanied by Tibetan singing bowl sound healing.</p>
+                            <div class="product-card-actions">
+                                <a href="products.html" class="btn btn-primary">Book Slot</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Class 4 -->
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80" alt="Hot Power Vinyasa">
+                        <div class="card-content">
+                            <h3>Hot Power Vinyasa</h3>
+                            <p style="color: var(--secondary); font-weight: 700; font-size: 1.2rem;">$28.00 / Session</p>
+                            <p>Infrared-heated room session for deep muscular detox, stamina, and flexibility.</p>
+                            <div class="product-card-actions">
+                                <a href="products.html" class="btn btn-primary">Book Slot</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Class 5 -->
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&w=800&q=80" alt="Restorative & Pranayama">
+                        <div class="card-content">
+                            <h3>Restorative &amp; Pranayama</h3>
+                            <p style="color: var(--secondary); font-weight: 700; font-size: 1.2rem;">$24.00 / Session</p>
+                            <p>Supported postures with bolsters and guided breathwork for complete stress recovery.</p>
+                            <div class="product-card-actions">
+                                <a href="products.html" class="btn btn-primary">Book Slot</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Class 6 -->
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80" alt="Ashtanga Primary Flow">
+                        <div class="card-content">
+                            <h3>Ashtanga Primary Flow</h3>
+                            <p style="color: var(--secondary); font-weight: 700; font-size: 1.2rem;">$26.00 / Session</p>
+                            <p>Structured traditional pose sequence building intense mental focus and stamina.</p>
+                            <div class="product-card-actions">
+                                <a href="products.html" class="btn btn-primary">Book Slot</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section id="see-it-in-action" style="background-color: var(--bg-alt); text-align: center;">
+            <div class="container">
+                <h2 class="section-title">Experience Our Studio Vibe</h2>
+                <div class="video-poster-tile">
+                    <img class="video-poster-img"
+                        src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=1200&q=80"
+                        alt="Yoga Studio preview" width="900" height="500" loading="lazy">
+                    <button type="button" class="video-poster-play" aria-label="Play video: Experience Our Studio">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M8 5v14l11-7z" />
+                        </svg>
+                    </button>
+                    <p class="video-poster-caption">Watch: Experience Our Studio Atmosphere</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Premium CTA -->
+        <section class="section-cta-band"
+            style="background: linear-gradient(135deg, var(--primary), var(--bg-dark)); color: white;">
+            <div class="container">
+                <h2 style="color: white;">Elevate Your Mindfulness &amp; Wellness</h2>
+                <p style="margin-bottom: 30px; opacity: 0.9;">Join our monthly membership plan for unlimited class slots and private wellness sessions.</p>
+                <a href="contact.html" class="btn btn-primary btn-primary-on-dark">Contact Studio</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="logo">
+                        <i class="fas fa-spa" aria-hidden="true"></i>
+                        <span>ZenFlow</span>
+                    </div>
+                    <p>Serene space for mindful yoga practice, inner peace, and holistic well-being.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="footer-social-link" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="footer-social-link" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="footer-social-link" title="X" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="products.html">Yoga Styles</a></li>
+                        <li><a href="pricing.html">Memberships</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Classes &amp; Passes</h4>
+                    <ul>
+                        <li><a href="products.html">Vinyasa &amp; Hatha</a></li>
+                        <li><a href="products.html">Yin &amp; Sound Bath</a></li>
+                        <li><a href="pricing.html">Class Passes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Visit Us</h4>
+                    <p>hello@yogastudiowellness.com</p>
+                    <p>+1 (555) 389-9642</p>
+                </div>
+            </div>
+            <p>&copy; 2026 ZenFlow. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>

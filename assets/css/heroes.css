@@ -1,0 +1,1059 @@
+/* ==========================================================================
+   Premium Redesigned Hero Sections Stylesheet
+   Yoga Studio & Wellness Center
+   ========================================================================== */
+
+/* Keyframe Animations */
+@keyframes fadeInUpStagger {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slowZoom {
+    0% { transform: scale(1.03); }
+    100% { transform: scale(1.12); }
+}
+
+@keyframes floatBadge {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(-1deg); }
+}
+
+@keyframes floatDrift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(15px, -15px) scale(1.05); }
+}
+
+@keyframes clipReveal {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes lineDraw {
+    from { stroke-dashoffset: 600; }
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes scrollIndicator {
+    0% { transform: translateY(0); opacity: 0.1; }
+    50% { transform: translateY(8px); opacity: 1; }
+    100% { transform: translateY(0); opacity: 0.1; }
+}
+
+@keyframes floatParticles {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 0.4; }
+    90% { opacity: 0.4; }
+    100% { transform: translateY(-100px) translateX(20px); opacity: 0; }
+}
+
+@keyframes ctaGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201, 143, 114, 0.4); }
+    50% { box-shadow: 0 0 15px 4px rgba(201, 143, 114, 0.2); }
+}
+
+@keyframes leafDrift {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translate(-80px, 150px) rotate(180deg); opacity: 0; }
+}
+
+/* ==========================================================================
+   PAGE 1 — HOME HERO (50/50 Immersive Split Hero)
+   ========================================================================== */
+.home-hero-split {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 50px;
+    align-items: center;
+    min-height: 88vh;
+    padding: 120px 8% 80px;
+    max-width: 1440px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.home-hero-split__content {
+    z-index: 5;
+}
+
+.home-hero-split__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.8rem, 5vw, 4.4rem);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--heading-color);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeInUpStagger 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.home-hero-split__description {
+    font-family: var(--font-body);
+    font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 40px;
+    max-width: 580px;
+    opacity: 0;
+    animation: fadeInUpStagger 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+.home-hero-split__ctas {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeInUpStagger 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+}
+
+.home-hero-split__ctas .btn {
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+}
+
+.home-hero-split__ctas .btn:hover {
+    transform: translateY(-4px) scale(1.02);
+}
+
+.home-hero-split__ctas .btn-primary:hover {
+    box-shadow: 0 12px 24px rgba(41, 72, 58, 0.25);
+}
+
+.home-hero-split__ctas .btn-secondary:hover {
+    box-shadow: 0 12px 24px rgba(38, 51, 45, 0.1);
+}
+
+/* Home Hero Right Columns (Visuals) */
+.home-hero-split__visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.home-hero-split__image-container {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    display: block;
+}
+
+.home-hero-split__frame {
+    width: 100%;
+    max-width: 440px;
+    height: 480px;
+    overflow: hidden;
+    border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+    box-shadow: var(--shadow-hover);
+    position: relative;
+    z-index: 2;
+    border: 1px solid var(--border);
+}
+
+.home-hero-split__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.05);
+    animation: slowZoom 15s ease-in-out infinite alternate;
+}
+
+.home-hero-split__badge {
+    position: absolute;
+    bottom: 25px;
+    left: -20px;
+    background: var(--deep-forest);
+    color: var(--warm-ivory);
+    padding: 16px 24px;
+    border-radius: var(--radius);
+    box-shadow: 0 15px 35px rgba(41, 72, 58, 0.25);
+    z-index: 10;
+    animation: floatBadge 6s ease-in-out infinite;
+}
+
+[data-theme="dark"] .home-hero-split__badge {
+    background: var(--card-dark);
+    border: 1px solid var(--border-dark);
+}
+
+.home-hero-split__badge h4 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--accent);
+    margin: 0;
+    line-height: 1;
+}
+
+.home-hero-split__badge p {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 4px 0 0 0;
+    opacity: 0.9;
+}
+
+.home-hero-split__shape-bg {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, rgba(122, 155, 131, 0.15) 0%, rgba(247, 243, 234, 0) 70%);
+    top: -20px;
+    right: -50px;
+    z-index: 1;
+    animation: floatDrift 10s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   PAGE 2 — ABOUT HERO (Asymmetric Editorial Hero)
+   ========================================================================== */
+.about-hero-editorial {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+    min-height: 85vh;
+    padding: 120px 8% 80px;
+    max-width: 1440px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.about-hero-editorial__tag {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 15px;
+    display: block;
+    opacity: 0;
+    animation: fadeInUpStagger 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.about-hero-editorial__content {
+    z-index: 5;
+}
+
+.about-hero-editorial__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.8rem, 5vw, 4.4rem);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--heading-color);
+    margin-bottom: 25px;
+    opacity: 0;
+    animation: fadeInUpStagger 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+.about-hero-editorial__description {
+    font-family: var(--font-body);
+    font-size: clamp(1.05rem, 1.8vw, 1.15rem);
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 35px;
+    opacity: 0;
+    animation: fadeInUpStagger 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+}
+
+.about-hero-editorial__stats {
+    display: flex;
+    gap: 40px;
+    opacity: 0;
+    animation: fadeInUpStagger 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+}
+
+.about-hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.about-hero-stat__number {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 500;
+    color: var(--primary-cta);
+    line-height: 1;
+}
+
+[data-theme="dark"] .about-hero-stat__number {
+    color: var(--primary);
+}
+
+.about-hero-stat__label {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+/* Layered Imagery */
+.about-hero-editorial__visual {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-hero-editorial__bg-shape {
+    position: absolute;
+    top: -30px;
+    left: -20px;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.about-hero-editorial__line-drawing {
+    width: 120px;
+    height: auto;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    fill: none;
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    animation: lineDraw 3s cubic-bezier(0.4, 0, 0.2, 1) forwards 0.5s;
+}
+
+.about-hero-editorial__arch-frame {
+    width: 100%;
+    max-width: 360px;
+    height: 480px;
+    border-radius: 200px 200px 16px 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-hover);
+    border: 1px solid var(--border);
+    position: relative;
+    z-index: 2;
+}
+
+.about-hero-editorial__img-base {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.05);
+    animation: slowZoom 20s ease-in-out infinite alternate;
+}
+
+.about-hero-editorial__badge {
+    position: absolute;
+    bottom: 40px;
+    left: 10px;
+    background: var(--deep-forest);
+    color: var(--warm-ivory);
+    padding: 16px 20px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 30px rgba(41, 72, 58, 0.2);
+    z-index: 3;
+    border: 1px solid rgba(247, 243, 234, 0.1);
+    animation: floatBadge 6s ease-in-out infinite;
+}
+
+[data-theme="dark"] .about-hero-editorial__badge {
+    background: var(--card-dark);
+    border: 1px solid var(--border-dark);
+}
+
+.about-hero-editorial__badge i {
+    color: var(--accent);
+    font-size: 1.1rem;
+}
+
+.about-hero-editorial__badge span {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* ==========================================================================
+   PAGE 3 — CLASSES HERO (Cinematic Full-Width Hero)
+   ========================================================================== */
+.classes-hero-cinematic {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--warm-ivory);
+    overflow: hidden;
+    padding: 120px 24px 100px;
+    background-size: cover;
+    background-position: center;
+}
+
+.classes-hero-cinematic::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(41, 72, 58, 0.78) 0%, rgba(23, 37, 31, 0.92) 100%);
+    z-index: 1;
+}
+
+/* Unique Breath-Sync Breathing Guide */
+.breath-sync-container {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 320px;
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0.65;
+}
+
+.breath-sync-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: rgba(247, 243, 234, 0.06);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(247, 243, 234, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 40px rgba(122, 155, 131, 0.2);
+    animation: breathSyncMain 8s ease-in-out infinite;
+}
+
+.breath-sync-text {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--warm-ivory);
+    opacity: 0.95;
+}
+
+.breath-sync-text::after {
+    content: 'Inhale';
+    animation: breathTextToggle 8s ease-in-out infinite;
+}
+
+.breath-sync-ripple {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(247, 243, 234, 0.15);
+    width: 140px;
+    height: 140px;
+    pointer-events: none;
+}
+
+.ripple-1 {
+    animation: breathRipple 8s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+}
+
+.ripple-2 {
+    animation: breathRipple 8s cubic-bezier(0.25, 0.8, 0.25, 1) infinite 4s;
+}
+
+@keyframes breathSyncMain {
+    0%, 100% {
+        transform: scale(1);
+        background: rgba(247, 243, 234, 0.05);
+        box-shadow: 0 0 30px rgba(122, 155, 131, 0.15);
+    }
+    50% {
+        transform: scale(1.35);
+        background: rgba(122, 155, 131, 0.22);
+        box-shadow: 0 0 60px rgba(122, 155, 131, 0.5);
+        border-color: rgba(122, 155, 131, 0.45);
+    }
+}
+
+@keyframes breathTextToggle {
+    0%, 45%, 100% {
+        content: 'Inhale';
+    }
+    50%, 95% {
+        content: 'Exhale';
+    }
+}
+
+@keyframes breathRipple {
+    0% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(2.6);
+        opacity: 0;
+    }
+}
+
+.classes-hero-cinematic__content {
+    position: relative;
+    z-index: 3;
+    max-width: 860px;
+}
+
+.classes-hero-cinematic__subtitle {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeInUpStagger 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.classes-hero-cinematic__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.8rem, 6vw, 4.6rem);
+    font-weight: 500;
+    color: var(--warm-ivory);
+    margin-bottom: 28px;
+    opacity: 0;
+    transform: scale(0.95);
+    animation: fadeInUpStagger 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+.classes-hero-cinematic__pills {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.classes-hero-cinematic__pill {
+    background: rgba(247, 243, 234, 0.08);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(247, 243, 234, 0.2);
+    color: var(--warm-ivory);
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    opacity: 0;
+}
+
+.classes-hero-cinematic__pill:nth-child(1) { animation: fadeInUpStagger 1s forwards 0.4s; }
+.classes-hero-cinematic__pill:nth-child(2) { animation: fadeInUpStagger 1s forwards 0.5s; }
+.classes-hero-cinematic__pill:nth-child(3) { animation: fadeInUpStagger 1s forwards 0.6s; }
+.classes-hero-cinematic__pill:nth-child(4) { animation: fadeInUpStagger 1s forwards 0.7s; }
+
+.classes-hero-cinematic__pill:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    color: #ffffff;
+}
+
+.classes-hero-cinematic__btn {
+    opacity: 0;
+    animation: fadeInUpStagger 1s forwards 0.8s;
+}
+
+/* Cinematic Particles & Scroll Indicator */
+.classes-hero-cinematic__indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--warm-ivory);
+    opacity: 0.7;
+}
+
+.classes-hero-cinematic__mouse {
+    width: 24px;
+    height: 38px;
+    border: 2px solid var(--warm-ivory);
+    border-radius: 12px;
+    position: relative;
+}
+
+.classes-hero-cinematic__wheel {
+    width: 4px;
+    height: 8px;
+    background-color: var(--accent);
+    border-radius: 2px;
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scrollIndicator 2s ease-in-out infinite;
+}
+
+.classes-hero-cinematic__particle {
+    position: absolute;
+    background: rgba(247, 243, 234, 0.2);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2;
+    filter: blur(1px);
+}
+
+/* ==========================================================================
+   PAGE 4 — WELLNESS HERO (Horizontal Wellness Journey)
+   ========================================================================== */
+.wellness-hero-journey {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+    min-height: 88vh;
+    padding: 120px 8% 80px;
+    max-width: 1440px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.wellness-hero-journey__content {
+    z-index: 5;
+}
+
+.wellness-hero-journey__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.8rem, 5vw, 4.4rem);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--heading-color);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeInUpStagger 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.wellness-hero-journey__description {
+    font-family: var(--font-body);
+    font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 40px;
+    max-width: 580px;
+    opacity: 0;
+    animation: fadeInUpStagger 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+.wellness-hero-journey__btn {
+    opacity: 0;
+    animation: fadeInUpStagger 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+}
+
+/* Single Image Visual — Right Column */
+.wellness-hero-journey__visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.wellness-hero-journey__img-frame {
+    width: 100%;
+    max-width: 420px;
+    height: 440px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-hover);
+    border: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeInUpStagger 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+
+.wellness-hero-journey__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.05);
+    animation: slowZoom 20s ease-in-out infinite alternate;
+}
+
+.wellness-hero-journey__badge {
+    position: absolute;
+    bottom: -16px;
+    right: calc(50% - 220px);
+    background: var(--deep-forest);
+    color: var(--warm-ivory);
+    padding: 14px 22px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 30px rgba(41, 72, 58, 0.25);
+    border: 1px solid rgba(247, 243, 234, 0.1);
+    animation: floatBadge 6s ease-in-out infinite;
+    z-index: 5;
+}
+
+[data-theme="dark"] .wellness-hero-journey__badge {
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+.wellness-hero-journey__badge i {
+    color: var(--accent);
+    font-size: 1rem;
+}
+
+.wellness-hero-journey__badge span {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* ==========================================================================
+   PAGE 5 — CONTACT HERO (Conversion-Focused Split Hero)
+   ========================================================================== */
+.contact-hero-conversion {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 90vh;
+    overflow: hidden;
+}
+
+.contact-hero-conversion__left {
+    background-color: var(--bg-alt);
+    padding: 120px 10% 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 2;
+}
+
+.contact-hero-conversion__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.8rem, 5vw, 4.4rem);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--heading-color);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeInUpStagger 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.contact-hero-conversion__description {
+    font-family: var(--font-body);
+    font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeInUpStagger 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+.contact-hero-conversion__btn {
+    width: fit-content;
+    opacity: 0;
+    animation: fadeInUpStagger 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-hero-conversion__btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    animation: ctaGlow 2s infinite;
+}
+
+.contact-hero-conversion__info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 50px;
+    border-top: 1px solid var(--border);
+    padding-top: 30px;
+    opacity: 0;
+    animation: fadeInUpStagger 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+}
+
+.contact-hero-conversion__info-item h5 {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+.contact-hero-conversion__info-item p {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Contact Hero Right Column */
+.contact-hero-conversion__right {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.contact-hero-conversion__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1;
+    animation: slowZoom 25s ease-in-out infinite alternate;
+}
+
+.contact-hero-conversion__right::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(233, 226, 212, 0.15) 0%, rgba(233, 226, 212, 0) 100%);
+    z-index: 1;
+}
+
+.contact-hero-conversion__frame {
+    width: 100%;
+    height: 100%;
+    clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+    opacity: 0;
+    transform: translateX(100px);
+    animation: contactImgReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes contactImgReveal {
+    from { opacity: 0; transform: translateX(100px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.contact-leaf-particle {
+    position: absolute;
+    color: var(--primary);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10;
+    animation: leafDrift 8s linear infinite;
+}
+
+/* ==========================================================================
+   RESPONSIVENESS & MOBILE OVERRIDES
+   ========================================================================== */
+
+/* Up to 1100px viewport (Tablet / Desktop scale down) */
+@media (max-width: 1100px) {
+    .home-hero-split,
+    .about-hero-editorial,
+    .wellness-hero-journey,
+    .contact-hero-conversion {
+        padding-top: 100px;
+        min-height: auto;
+    }
+    
+    .home-hero-split {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+    }
+    
+    .home-hero-split__description {
+        margin-inline: auto;
+    }
+    
+    .home-hero-split__ctas {
+        justify-content: center;
+    }
+    
+    .home-hero-split__visual {
+        margin-top: 20px;
+    }
+    
+    .about-hero-editorial {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 50px;
+    }
+    
+    .about-hero-editorial__description {
+        margin-inline: auto;
+        max-width: 600px;
+    }
+    
+    .about-hero-editorial__stats {
+        justify-content: center;
+    }
+    
+    .about-hero-editorial__visual {
+        height: 480px;
+        margin-top: 20px;
+        max-width: 380px;
+        margin-inline: auto;
+    }
+    
+    .wellness-hero-journey {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 50px;
+    }
+    
+    .wellness-hero-journey__description {
+        margin-inline: auto;
+    }
+    
+    .wellness-hero-journey__btn {
+        margin-inline: auto;
+    }
+    
+    .wellness-hero-journey__visual {
+        margin-top: 30px;
+        max-width: 420px;
+        margin-inline: auto;
+    }
+    
+    .wellness-hero-journey__img-frame {
+        height: 360px;
+    }
+    
+    .wellness-hero-journey__badge {
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: -18px;
+    }
+
+    .contact-hero-conversion {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-hero-conversion__left {
+        padding: 100px 5% 60px;
+        text-align: center;
+    }
+    
+    .contact-hero-conversion__btn {
+        margin: 0 auto;
+    }
+    
+    .contact-hero-conversion__info {
+        justify-content: center;
+    }
+    
+    .contact-hero-conversion__right {
+        height: 350px;
+    }
+    
+    .contact-hero-conversion__frame {
+        clip-path: none;
+    }
+}
+
+/* Mobile Viewports (Up to 600px) */
+@media (max-width: 600px) {
+    .home-hero-split,
+    .about-hero-editorial,
+    .wellness-hero-journey,
+    .contact-hero-conversion {
+        padding: 90px 4% 40px;
+    }
+    
+    .home-hero-split__title,
+    .about-hero-editorial__title,
+    .classes-hero-cinematic__title,
+    .wellness-hero-journey__title,
+    .contact-hero-conversion__title {
+        font-size: 2.2rem;
+    }
+    
+    .home-hero-split__ctas,
+    .classes-hero-cinematic__pills {
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+    
+    .home-hero-split__ctas .btn,
+    .classes-hero-cinematic__pill {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .home-hero-split__frame {
+        height: 320px;
+        border-radius: 40px;
+    }
+    
+    .home-hero-split__badge {
+        left: 10px;
+        bottom: 10px;
+        padding: 10px 16px;
+    }
+    
+    .about-hero-editorial__visual {
+        height: 400px;
+    }
+    
+    .about-hero-editorial__arch-frame {
+        height: 380px;
+    }
+    
+    .about-hero-editorial__badge {
+        bottom: 20px;
+        left: -10px;
+    }
+    
+    .wellness-hero-journey__img-frame {
+        height: 300px;
+    }
+    
+    .wellness-hero-journey__badge {
+        bottom: -14px;
+        padding: 10px 16px;
+    }
+    
+    .contact-hero-conversion__info {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .contact-hero-conversion__right {
+        height: 280px;
+    }
+}

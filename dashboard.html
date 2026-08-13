@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <title>Member Dashboard - ZenFlow</title>
+    <meta name="description" content="Member portal for booking yoga class slots by style and instructor, viewing attendance history, and checking membership renewal dates.">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', t);
+            var d = localStorage.getItem('dir') || 'ltr';
+            document.documentElement.setAttribute('dir', d);
+        })();
+    </script>
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="dashboard-sidebar" aria-label="Main navigation">
+        <a href="index.html" class="dashboard-sidebar-header" style="text-decoration: none;" title="Go to Home">
+            <i class="fas fa-spa" aria-hidden="true"></i>
+            <span>ZenFlow</span>
+        </a>
+        <nav class="dashboard-nav" aria-label="Dashboard sections">
+            <a href="#overview" aria-current="page"><i class="fas fa-th-large" aria-hidden="true"></i> Overview</a>
+            <a href="#grow-zones"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Book Class Slots</a>
+            <a href="#orders"><i class="fas fa-clipboard-check" aria-hidden="true"></i> Attendance History</a>
+            <a href="#analytics"><i class="fas fa-id-card" aria-hidden="true"></i> Membership &amp; Renewal</a>
+            <a href="#crop-health"><i class="fas fa-user-tie" aria-hidden="true"></i> Instructors</a>
+            <a href="#equipment"><i class="fas fa-ticket-alt" aria-hidden="true"></i> Passes &amp; Credits</a>
+            <a href="#reports"><i class="fas fa-file-invoice" aria-hidden="true"></i> Practice Reports</a>
+            <a href="#alerts"><i class="fas fa-bell" aria-hidden="true"></i> Class Notifications</a>
+            <a href="#settings"><i class="fas fa-cog" aria-hidden="true"></i> Profile &amp; Settings</a>
+        </nav>
+        <div class="dashboard-sidebar-footer">
+            <a href="index.html" class="btn btn-secondary" style="width: 100%; margin-bottom: 0.5rem;">Log out</a>
+        </div>
+    </aside>
+
+    <div class="dashboard-main">
+        <header class="dashboard-topbar">
+            <div style="display: flex; align-items: center; min-width: 0;">
+                <button type="button" class="menu-toggle" id="dashboard-menu-toggle" aria-label="Toggle menu" style="flex-shrink: 0;">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div style="min-width: 0; overflow: hidden;">
+                    <h1 style="margin: 0; font-size: 1.1rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Member Dashboard</h1>
+                </div>
+            </div>
+            <div class="dashboard-topbar-actions" style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+                <button type="button" class="icon-btn" id="theme-toggle" title="Toggle theme"
+                    aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button type="button" class="icon-btn" id="rtl-toggle" title="Toggle text direction"
+                    aria-label="Toggle RTL">
+                    <i class="fas fa-right-left"></i>
+                </button>
+                <a href="#settings" class="topbar-profile" title="Profile" style="
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 50%;
+                    background: linear-gradient(135deg, var(--primary), var(--secondary));
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: #fff;
+                    text-decoration: none;
+                    transition: all 0.2s ease;
+                    box-shadow: 0 4px 10px rgba(92, 131, 110, 0.3);
+                    flex-shrink: 0;
+                ">
+                    <i class="fas fa-user" style="font-size: 1rem;"></i>
+                </a>
+                <style>
+                    .topbar-profile:hover {
+                        transform: scale(1.08);
+                        box-shadow: 0 6px 14px rgba(92, 131, 110, 0.4);
+                        opacity: 0.95;
+                    }
+                </style>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <p style="margin-bottom: 1.5rem; font-size: 1.05rem;">Welcome back, <strong>Jordan</strong>. Here is a snapshot of your yoga practice and upcoming slots today.</p>
+
+            <section id="overview" class="dashboard-panel" style="margin-top: 0;">
+                <h2>Practice Overview</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Active booked slots, practice consistency, and upcoming studio sessions.</p>
+                <div class="dashboard-metrics">
+                    <div class="metric-card">
+                        <h3>Booked Slots</h3>
+                        <p class="metric-value">3</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Practice Streak</h3>
+                        <p class="metric-value">14 Days</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Attended (Month)</h3>
+                        <p class="metric-value">12</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Renewal Date</h3>
+                        <p class="metric-value" style="font-size: 1.25rem; margin-top: 4px;">May 15, 2026</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="grow-zones" class="dashboard-panel">
+                <h2>Book Yoga Class Slots</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Reserve your preferred class slot by yoga style and certified instructor.</p>
+                <div class="dashboard-two-col">
+                    <div
+                        style="padding: 1rem; background: var(--bg-alt); border-radius: 8px; border: 1px solid var(--border);">
+                        <strong>Vinyasa Flow (Studio A)</strong>
+                        <p style="margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--text-muted);">Mon &amp; Wed @ 8:00 AM · Instructor: Maya Lin · 4 Slots Open</p>
+                        <a href="products.html" class="btn btn-primary" style="margin-top: 10px; font-size: 0.85rem; padding: 6px 14px;">Reserve Slot</a>
+                    </div>
+                    <div
+                        style="padding: 1rem; background: var(--bg-alt); border-radius: 8px; border: 1px solid var(--border);">
+                        <strong>Yin &amp; Sound Bath (Studio B)</strong>
+                        <p style="margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--text-muted);">Tue &amp; Thu @ 6:30 PM · Instructor: Dr. Elena Ross · 2 Slots Open</p>
+                        <a href="products.html" class="btn btn-primary" style="margin-top: 10px; font-size: 0.85rem; padding: 6px 14px;">Reserve Slot</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="orders" class="dashboard-panel">
+                <h2>Attendance History</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Review your completed sessions, instructors, and practice log.</p>
+                <ul style="list-style: none; font-size: 0.95rem;">
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--border);">Apr 10, 2026 — Vinyasa Flow with Maya Lin — <span
+                            style="color: var(--secondary); font-weight: 600;">Attended</span></li>
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--border);">Apr 07, 2026 — Yin &amp; Sound Bath with Dr. Elena Ross — <span
+                            style="color: var(--secondary); font-weight: 600;">Attended</span></li>
+                    <li style="padding: 0.5rem 0;">Apr 04, 2026 — Serene Hatha with Dr. Elena Ross — <span
+                            style="color: var(--secondary); font-weight: 600;">Attended</span></li>
+                </ul>
+                <a href="products.html" class="btn btn-primary" style="margin-top: 1rem;">Book New Class Slot</a>
+            </section>
+
+            <section id="analytics" class="dashboard-panel">
+                <h2>Membership &amp; Renewal Date</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Active membership plan details and upcoming renewal schedule.</p>
+                <div class="dashboard-metrics">
+                    <div class="metric-card">
+                        <h3>Current Plan</h3>
+                        <p class="metric-value" style="font-size: 1.2rem;">Monthly Unlimited</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Renewal Date</h3>
+                        <p class="metric-value" style="font-size: 1.2rem;">May 15, 2026</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Attendance Rate</h3>
+                        <p class="metric-value">92%</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="crop-health" class="dashboard-panel">
+                <h2>Instructors &amp; Schedules</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Certified instructors and their weekly class slot schedules.</p>
+                <p style="font-size: 0.95rem;">All studio instructors are RYT-500 certified. Maya Lin leads morning Vinyasa &amp; weekend Sound Baths; Dr. Elena Ross leads Hatha &amp; Posture Alignment; Marcus Vance leads Hot Vinyasa.</p>
+            </section>
+
+            <section id="equipment" class="dashboard-panel">
+                <h2>Passes &amp; Credits</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Active class passes and special workshop credits.</p>
+                <div class="dashboard-two-col">
+                    <div>
+                        <strong>Monthly Unlimited Pass</strong>
+                        <p style="margin: 0.35rem 0 0; font-size: 0.9rem; color: var(--text-muted);">Active · Renews May 15, 2026
+                        </p>
+                    </div>
+                    <div>
+                        <strong>Sound Bath Workshop Credit</strong>
+                        <p style="margin: 0.35rem 0 0; font-size: 0.9rem; color: var(--text-muted);">1 Credit Available</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="reports" class="dashboard-panel">
+                <h2>Practice Reports</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Download your practice consistency records and attendance log for health tracking.</p>
+                <button type="button" class="btn btn-secondary">Download Attendance Summary (PDF)</button>
+            </section>
+
+            <section id="alerts" class="dashboard-panel">
+                <h2>Class Notifications</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Upcoming class reminders and slot alerts.</p>
+                <ul style="list-style: none; font-size: 0.95rem;">
+                    <li style="padding: 0.65rem 0; border-bottom: 1px solid var(--border);">Class Reminder: Tomorrow @ 8:00 AM — Vinyasa Flow with Maya Lin (Studio A)</li>
+                    <li style="padding: 0.65rem 0;">New Workshop: "Weekend Sound Bath &amp; Meditation" slots now open</li>
+                </ul>
+            </section>
+
+            <section id="settings" class="dashboard-panel">
+                <h2>Profile &amp; Settings</h2>
+
+                <!-- Profile Card -->
+                <div class="profile-header" style="
+                    background: var(--bg-alt);
+                    border: 1px solid var(--border);
+                    border-radius: 16px;
+                    padding: 2rem;
+                    margin-bottom: 1.5rem;
+                    display: flex;
+                    align-items: center;
+                    gap: 1.5rem;
+                    flex-wrap: wrap;
+                ">
+                    <!-- Avatar -->
+                    <div style="
+                        width: 80px;
+                        height: 80px;
+                        border-radius: 50%;
+                        background: linear-gradient(135deg, var(--primary), var(--secondary));
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        flex-shrink: 0;
+                        font-size: 2rem;
+                        color: #fff;
+                        box-shadow: 0 4px 16px rgba(92,131,110,0.3);
+                    ">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <!-- User Info -->
+                    <div style="flex: 1; min-width: 160px;">
+                        <div style="font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; color: var(--text);">Jordan Smith</div>
+                        <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px;">jordan@example.com</div>
+                        <span style="
+                            display: inline-block;
+                            background: var(--secondary);
+                            color: #fff;
+                            font-size: 0.75rem;
+                            font-weight: 700;
+                            padding: 3px 12px;
+                            border-radius: 999px;
+                            letter-spacing: 0.04em;
+                        ">Unlimited Member</span>
+                    </div>
+                </div>
+
+                <!-- Account Stats -->
+                <div style="
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 1rem;
+                    margin-bottom: 1.5rem;
+                ">
+                    <div style="
+                        background: var(--bg-alt);
+                        border: 1px solid var(--border);
+                        border-radius: 12px;
+                        padding: 1rem;
+                        text-align: center;
+                    ">
+                        <div style="font-size: 1.4rem; font-weight: 800; color: var(--secondary);">3</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Booked Slots</div>
+                    </div>
+                    <div style="
+                        background: var(--bg-alt);
+                        border: 1px solid var(--border);
+                        border-radius: 12px;
+                        padding: 1rem;
+                        text-align: center;
+                    ">
+                        <div style="font-size: 1.4rem; font-weight: 800; color: var(--secondary);">12</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Classes Attended</div>
+                    </div>
+                    <div style="
+                        background: var(--bg-alt);
+                        border: 1px solid var(--border);
+                        border-radius: 12px;
+                        padding: 1rem;
+                        text-align: center;
+                    ">
+                        <div style="font-size: 1.4rem; font-weight: 800; color: var(--secondary);">14 Days</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Practice Streak</div>
+                    </div>
+                </div>
+
+                <!-- Settings List -->
+                <div style="
+                    background: var(--bg-alt);
+                    border: 1px solid var(--border);
+                    border-radius: 16px;
+                    overflow: hidden;
+                    margin-bottom: 1.5rem;
+                ">
+                    <div style="display:flex; align-items:center; gap:14px; padding:1rem 1.25rem; border-bottom:1px solid var(--border);">
+                        <div style="width:36px;height:36px;border-radius:10px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;">
+                            <i class="fas fa-sliders-h" style="font-size:0.85rem;"></i>
+                        </div>
+                        <div style="flex:1;">
+                            <div style="font-weight:600;font-size:0.95rem;">Booking Preferences</div>
+                            <div style="font-size:0.8rem;color:var(--text-muted);">Preferred style: Vinyasa · Morning slots</div>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color:var(--text-muted);font-size:0.8rem;"></i>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:14px; padding:1rem 1.25rem; border-bottom:1px solid var(--border);">
+                        <div style="width:36px;height:36px;border-radius:10px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;">
+                            <i class="fas fa-bell" style="font-size:0.85rem;"></i>
+                        </div>
+                        <div style="flex:1;">
+                            <div style="font-weight:600;font-size:0.95rem;">Class Reminders</div>
+                            <div style="font-size:0.8rem;color:var(--text-muted);">SMS &amp; Email alerts on (2h before slot)</div>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color:var(--text-muted);font-size:0.8rem;"></i>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:14px; padding:1rem 1.25rem; border-bottom:1px solid var(--border);">
+                        <div style="width:36px;height:36px;border-radius:10px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;">
+                            <i class="fas fa-credit-card" style="font-size:0.85rem;"></i>
+                        </div>
+                        <div style="flex:1;">
+                            <div style="font-weight:600;font-size:0.95rem;">Payment &amp; Membership Renewal</div>
+                            <div style="font-size:0.8rem;color:var(--text-muted);">Auto-renew ON · Card ending in 4242</div>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color:var(--text-muted);font-size:0.8rem;"></i>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:14px; padding:1rem 1.25rem;">
+                        <div style="width:36px;height:36px;border-radius:10px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;">
+                            <i class="fas fa-lock" style="font-size:0.85rem;"></i>
+                        </div>
+                        <div style="flex:1;">
+                            <div style="font-weight:600;font-size:0.95rem;">Account Security</div>
+                            <div style="font-size:0.8rem;color:var(--text-muted);">Password · 2FA enabled</div>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color:var(--text-muted);font-size:0.8rem;"></i>
+                    </div>
+                </div>
+
+                <!-- Sign Out -->
+                <a href="login.html" class="btn btn-secondary" style="width:100%; justify-content:center;">
+                    <i class="fas fa-sign-out-alt" style="margin-right:8px;"></i> Sign out on this device
+                </a>
+            </section>
+        </div>
+
+        <div class="dashboard-backdrop" id="dashboard-backdrop"></div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+
+            var sidebar = document.querySelector('.dashboard-sidebar');
+            var backdrop = document.getElementById('dashboard-backdrop');
+            var menuToggle = document.getElementById('dashboard-menu-toggle');
+            var links = document.querySelectorAll('.dashboard-nav a');
+            var sections = document.querySelectorAll('.dashboard-content section[id]');
+
+            function toggleMenu() {
+                sidebar.classList.toggle('active');
+                backdrop.classList.toggle('active');
+            }
+
+            if (menuToggle) {
+                menuToggle.addEventListener('click', toggleMenu);
+            }
+
+            if (backdrop) {
+                backdrop.addEventListener('click', toggleMenu);
+            }
+
+            function setCurrent(hash) {
+                var id = (hash || '#overview').replace('#', '') || 'overview';
+                links.forEach(function (a) {
+                    if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page');
+                    else a.removeAttribute('aria-current');
+                });
+            }
+
+            // Set Overview as active by default on page load
+            setCurrent('#overview');
+
+            // Flag to silence the IntersectionObserver while a click-scroll is in progress
+            var scrollLock = false;
+            var scrollLockTimer = null;
+
+            links.forEach(function (a) {
+                a.addEventListener('click', function () {
+                    // Immediately highlight the clicked link
+                    setCurrent(a.getAttribute('href'));
+
+                    // Lock the observer so it doesn't override during scroll animation
+                    scrollLock = true;
+                    clearTimeout(scrollLockTimer);
+                    scrollLockTimer = setTimeout(function () {
+                        scrollLock = false;
+                    }, 800);
+
+                    if (window.innerWidth <= 900) {
+                        toggleMenu();
+                    }
+                });
+            });
+
+            var obs = new IntersectionObserver(function (entries) {
+                // Skip observer updates while a nav click is scrolling
+                if (scrollLock) return;
+                entries.forEach(function (en) {
+                    if (en.isIntersecting) setCurrent('#' + en.target.id);
+                });
+            }, { root: document.querySelector('.dashboard-content'), threshold: 0.5, rootMargin: '0px 0px -30% 0px' });
+
+            sections.forEach(function (s) { obs.observe(s); });
+        });
+    </script>
+    <style>
+        /* Dashboard Mobile & Tablet Centering */
+        @media (max-width: 900px) {
+            .dashboard-content {
+                padding: 1rem !important;
+                text-align: center;
+            }
+
+            .dashboard-panel {
+                text-align: center !important;
+                margin-bottom: 2rem !important;
+            }
+
+            .dashboard-panel h2 {
+                text-align: center !important;
+            }
+
+            .dashboard-panel p {
+                text-align: center !important;
+            }
+            
+            .profile-header {
+                justify-content: center !important;
+                text-align: center !important;
+                flex-direction: column !important;
+            }
+
+            .dashboard-metrics {
+                grid-template-columns: 1fr !important;
+                gap: 1rem !important;
+                max-width: 300px;
+                margin: 0 auto !important;
+            }
+
+            .metric-card {
+                text-align: center !important;
+            }
+
+            .dashboard-two-col {
+                grid-template-columns: 1fr !important;
+                gap: 1rem !important;
+                max-width: 400px;
+                margin: 0 auto !important;
+            }
+
+            .dashboard-two-col>div {
+                text-align: center !important;
+            }
+
+            .dashboard-panel ul {
+                text-align: center !important;
+                max-width: 400px;
+                margin: 0 auto !important;
+            }
+
+            .dashboard-panel .btn {
+                display: block;
+                margin: 1rem auto 0 !important;
+                width: auto !important;
+                min-width: 200px;
+            }
+        }
+    </style>
+</body>
+
+</html>

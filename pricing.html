@@ -1,0 +1,260 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <title>Membership Plans & Passes - ZenFlow</title>
+    <meta name="description" content="Explore yoga membership plans, class pass packages, drop-in pricing, and online slot booking access.">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .pricing-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            border: 1px solid var(--border);
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .pricing-card.featured {
+            border: 2px solid var(--secondary);
+            transform: scale(1.05);
+        }
+        .featured-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary);
+            color: white;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+        [data-theme="dark"] .price { color: var(--secondary); }
+        .price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        .pricing-features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+        [dir="rtl"] .pricing-features {
+            text-align: right;
+        }
+        .pricing-features li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .pricing-features li i {
+            color: var(--secondary);
+        }
+        @media (max-width: 992px) {
+            .pricing-card.featured { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            <i class="fas fa-spa"></i>
+            <span>ZenFlow</span>
+        </a>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index2.html">Home2</a></li>
+                <li><a href="products.html">Yoga Styles</a></li>
+                <li><a href="about.html">Our Studio</a></li>
+                <li><a href="applications.html">Wellness Programs</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <a href="login.html" class="icon-btn" title="Profile / Login">
+                <i class="fas fa-user"></i>
+            </a>
+            <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="icon-btn" id="rtl-toggle" title="Toggle RTL">
+                <i class="fas fa-right-left"></i>
+            </button>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" type="button">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section style="background-color: var(--bg-alt); text-align: center; padding: 60px 5%;">
+            <div class="container">
+                <h1 class="section-title">Membership Plans &amp; Passes</h1>
+                <p>Choose a plan that fits your practice rhythm. All plans include online slot booking &amp; attendance tracking.</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="pricing-grid">
+                    <!-- Drop-In -->
+                    <div class="pricing-card">
+                        <div>
+                            <h3>Single Drop-In Pass</h3>
+                            <p style="color: var(--text-muted);">Flexible single class pass</p>
+                            <div class="price">$25 <span>/ session</span></div>
+                            <ul class="pricing-features">
+                                <li><i class="fas fa-check"></i> 1 Studio Class Slot</li>
+                                <li><i class="fas fa-check"></i> Choice of Vinyasa, Hatha, or Yin</li>
+                                <li><i class="fas fa-check"></i> Complimentary Eco-Mat &amp; Props</li>
+                                <li><i class="fas fa-check"></i> Online Slot Booking Access</li>
+                                <li><i class="fas fa-check"></i> Member Dashboard Access</li>
+                            </ul>
+                        </div>
+                        <a href="products.html" class="btn btn-secondary">Get Single Pass</a>
+                    </div>
+
+                    <!-- Monthly Unlimited (Featured) -->
+                    <div class="pricing-card featured">
+                        <div class="featured-badge">MOST POPULAR</div>
+                        <div>
+                            <h3>Monthly Unlimited</h3>
+                            <p style="color: var(--text-muted);">For committed practitioners</p>
+                            <div class="price">$129 <span>/ month</span></div>
+                            <ul class="pricing-features">
+                                <li><i class="fas fa-check"></i> Unlimited Studio Class Slots</li>
+                                <li><i class="fas fa-check"></i> Booking by Style &amp; Instructor</li>
+                                <li><i class="fas fa-check"></i> 7-Day Advance Slot Booking Window</li>
+                                <li><i class="fas fa-check"></i> 1 Free Monthly Guest Pass</li>
+                                <li><i class="fas fa-check"></i> Access to Sound Bath Workshops</li>
+                                <li><i class="fas fa-check"></i> Practice Consistency &amp; Streak Tracking</li>
+                            </ul>
+                        </div>
+                        <a href="products.html" class="btn btn-primary">Join Monthly Pass</a>
+                    </div>
+
+                    <!-- Annual Tier -->
+                    <div class="pricing-card">
+                        <div>
+                            <h3>Annual Wellness Tier</h3>
+                            <p style="color: var(--text-muted);">Total holistic commitment</p>
+                            <div class="price">$1,199 <span>/ year</span></div>
+                            <ul class="pricing-features">
+                                <li><i class="fas fa-check"></i> Unlimited Classes &amp; Masterclasses</li>
+                                <li><i class="fas fa-check"></i> 4 Free Private 1-on-1 Sessions/year</li>
+                                <li><i class="fas fa-check"></i> Free Mat Storage Locker</li>
+                                <li><i class="fas fa-check"></i> Priority Slot Reservation Access</li>
+                                <li><i class="fas fa-check"></i> 20% Discount on Studio Merch</li>
+                            </ul>
+                        </div>
+                        <a href="products.html" class="btn btn-secondary">Join Annual Pass</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New FAQ Section -->
+        <section id="pricing-faq" style="background-color: var(--bg-alt);">
+            <div class="container">
+                <h2 class="section-title text-center">Frequently Asked Questions</h2>
+                <div class="card-grid" style="grid-template-columns: 1fr 1fr; gap: 30px;">
+                    <div class="card">
+                        <div class="card-content" style="text-align: left;">
+                            <h4>Can I pause or cancel my monthly pass?</h4>
+                            <p style="margin-top: 10px; color: var(--text-muted);">Yes, you can pause or cancel your monthly plan anytime directly from your Member Dashboard with no cancellation fees.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content" style="text-align: left;">
+                            <h4>How do I book class slots by instructor?</h4>
+                            <p style="margin-top: 10px; color: var(--text-muted);">Simply log into your member dashboard, select "Book Yoga Class Slots", filter by style or instructor name, and click "Reserve Slot".</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content" style="text-align: left;">
+                            <h4>What should I bring to my first class?</h4>
+                            <p style="margin-top: 10px; color: var(--text-muted);">We provide sanitized organic cotton mats, bolsters, and blocks free of charge. Just bring comfortable clothing and a reusable water bottle.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content" style="text-align: left;">
+                            <h4>Are classes beginner-friendly?</h4>
+                            <p style="margin-top: 10px; color: var(--text-muted);">Yes! Our Hatha, Restorative, and Gentle Vinyasa flows are specifically structured with clear modifications for all experience levels.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="logo">
+                        <i class="fas fa-spa"></i>
+                        <span>ZenFlow</span>
+                    </div>
+                    <p>Serene space for mindful yoga practice, inner peace, and holistic well-being.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="footer-social-link" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="footer-social-link" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="footer-social-link" title="X" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="products.html">Yoga Styles</a></li>
+                        <li><a href="pricing.html">Memberships</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Passes</h4>
+                    <ul>
+                        <li><a href="#">Drop-In Pass</a></li>
+                        <li><a href="#">Monthly Unlimited</a></li>
+                        <li><a href="#">Annual Pass</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Visit Us</h4>
+                    <p>hello@yogastudiowellness.com</p>
+                    <p>+1 (555) 389-9642</p>
+                </div>
+            </div>
+            <p>&copy; 2026 ZenFlow. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

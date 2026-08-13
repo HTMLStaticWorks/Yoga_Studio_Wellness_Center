@@ -1,0 +1,401 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <title>Yoga Styles & Classes - ZenFlow</title>
+    <meta name="description" content="Explore serene yoga styles, instructor profiles, and book your class slots by style, time, and instructor.">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/heroes.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="assets/js/heroes.js" defer></script>
+    <style>
+        /* PRODUCTS PAGE FIXES */
+        @media (max-width: 768px) {
+            #featured-product .card-grid {
+                grid-template-columns: 1fr !important;
+                gap: 30px !important;
+                text-align: center;
+            }
+            
+            #featured-product .card-grid > div:first-child {
+                order: 2;
+            }
+            
+            #featured-product .card-grid > div:last-child {
+                order: 1;
+            }
+            
+            #featured-product .btn {
+                display: block;
+                margin: 20px auto 0 !important;
+                text-align: center;
+            }
+            
+            /* Shop by Category - Mobile & Tablet Fix */
+            #product-categories .card-grid {
+                grid-template-columns: 1fr !important;
+                gap: 20px !important;
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            #featured-product .card-grid {
+                gap: 40px !important;
+            }
+            
+            #featured-product .btn {
+                display: block;
+                margin: 20px auto 0 !important;
+                text-align: center;
+            }
+            
+            /* Shop by Category - Tablet Fix */
+            #product-categories .card-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 25px !important;
+            }
+        }
+
+        /* Shop by Category — landscape image fill */
+        #product-categories .category-card-img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        #product-categories .card {
+            overflow: hidden;
+            padding: 0;
+        }
+
+        #product-categories .card .card-content {
+            padding: 16px;
+            text-align: center;
+        }
+
+        #product-categories .card h4 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+    </style>
+    <script src="assets/js/heroes.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            <i class="fas fa-spa"></i>
+            <span>ZenFlow</span>
+        </a>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index2.html">Home2</a></li>
+                <li><a href="products.html">Yoga Styles</a></li>
+                <li><a href="about.html">Our Studio</a></li>
+                <li><a href="applications.html">Wellness Programs</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <a href="login.html" class="icon-btn" title="Profile / Login">
+                <i class="fas fa-user"></i>
+            </a>
+            <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="icon-btn" id="rtl-toggle" title="Toggle RTL">
+                <i class="fas fa-right-left"></i>
+            </button>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" type="button">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Redesigned Page 3 Classes Hero: Cinematic Breath-Sync Sanctuary Hero -->
+        <section class="classes-hero-cinematic" style="background-image: url('assets/images/hero-bg.png');">
+            <!-- Breathing Guide Animated Elements -->
+            <div class="breath-sync-container">
+                <div class="breath-sync-ripple ripple-1"></div>
+                <div class="breath-sync-ripple ripple-2"></div>
+                <div class="breath-sync-circle">
+                    <span class="breath-sync-text"></span>
+                </div>
+            </div>
+
+            <div class="classes-hero-cinematic__content">
+                <span class="classes-hero-cinematic__subtitle">Yoga Styles &amp; Classes</span>
+                <h1 class="classes-hero-cinematic__title">Align Your Body, Calm Your Mind</h1>
+                <div class="classes-hero-cinematic__pills">
+                    <span class="classes-hero-cinematic__pill">Hatha</span>
+                    <span class="classes-hero-cinematic__pill">Vinyasa</span>
+                    <span class="classes-hero-cinematic__pill">Meditation</span>
+                    <span class="classes-hero-cinematic__pill">Breathwork</span>
+                </div>
+                <div class="classes-hero-cinematic__btn">
+                    <a href="#product-categories" class="btn btn-primary">Explore Classes</a>
+                </div>
+            </div>
+            <div class="classes-hero-cinematic__indicator">
+                <span>Scroll</span>
+                <div class="classes-hero-cinematic__mouse">
+                    <div class="classes-hero-cinematic__wheel"></div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="card-grid card-grid--three">
+                    <!-- Product 1 -->
+                    <div class="card">
+                        <img src="assets/images/vinyasa.png" alt="Vinyasa Flow">
+                        <div class="card-content">
+                            <h3>Vinyasa Flow Session</h3>
+                            <p style="color: var(--secondary); font-weight: 700; font-size: 1.2rem;">$25.00 / Session</p>
+                            <p>Dynamic movement synchronized with breath to build core strength and vitality.</p>
+                            <div class="product-card-actions">
+                                <a href="products.html" class="btn btn-primary">Book Slot</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 2 -->
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=800&q=80" alt="Serene Hatha Yoga">
+                        <div class="card-content">
+                            <h3>Serene Hatha Yoga</h3>
+                            <p style="color: var(--secondary); font-weight: 700; font-size: 1.2rem;">$22.00 / Session</p>
+                            <p>Gentle posture holds and mindful alignment for posture, flexibility, and calm.</p>
+                            <div class="product-card-actions">
+                                <a href="products.html" class="btn btn-primary">Book Slot</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="card">
+                        <img src="assets/images/soundbath.png" alt="Yin Yoga Sound Bath">
+                        <div class="card-content">
+                            <h3>Yin Yoga &amp; Sound Bath</h3>
+                            <p style="color: var(--secondary); font-weight: 700; font-size: 1.2rem;">$30.00 / Session</p>
+                            <p>Deep connective tissue stretches accompanied by Tibetan singing bowl sound healing.</p>
+                            <div class="product-card-actions">
+                                <a href="products.html" class="btn btn-primary">Book Slot</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 4 -->
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80" alt="Hot Power Vinyasa">
+                        <div class="card-content">
+                            <h3>Hot Power Vinyasa</h3>
+                            <p style="color: var(--secondary); font-weight: 700; font-size: 1.2rem;">$28.00 / Session</p>
+                            <p>Infrared-heated room session for deep muscular detox, stamina, and flexibility.</p>
+                            <div class="product-card-actions">
+                                <a href="products.html" class="btn btn-primary">Book Slot</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 5 -->
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&w=800&q=80" alt="Restorative & Pranayama">
+                        <div class="card-content">
+                            <h3>Restorative &amp; Pranayama</h3>
+                            <p style="color: var(--secondary); font-weight: 700; font-size: 1.2rem;">$24.00 / Session</p>
+                            <p>Supported postures with bolsters and guided breathwork for complete stress recovery.</p>
+                            <div class="product-card-actions">
+                                <a href="products.html" class="btn btn-primary">Book Slot</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 6 -->
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80" alt="Ashtanga Primary Flow">
+                        <div class="card-content">
+                            <h3>Ashtanga Primary Flow</h3>
+                            <p style="color: var(--secondary); font-weight: 700; font-size: 1.2rem;">$26.00 / Session</p>
+                            <p>Structured traditional pose sequence building intense mental focus and stamina.</p>
+                            <div class="product-card-actions">
+                                <a href="products.html" class="btn btn-primary">Book Slot</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Featured Product Section -->
+        <section id="featured-product" style="background-color: var(--bg-alt);">
+            <div class="container">
+                <div class="card-grid" style="grid-template-columns: 1fr 1fr; align-items: center; gap: 60px;">
+                    <div>
+                        <span style="background-color: var(--secondary); color: #ffffff; padding: 5px 15px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; text-transform: uppercase;">Featured Special</span>
+                        <h2 style="margin-top: 15px;" class="section-title">Mindful Flow &amp; Sound Immersion</h2>
+                        <p>An extended 90-minute workshop combining energizing Vinyasa sequence, restorative pranayama breathwork, and a 30-minute acoustic Tibetan bowl sound bath led by Master Teacher Maya Lin.</p>
+                        <div style="margin-top: 30px;">
+                            <p class="featured-product-price" style="font-size: 1.5rem; font-weight: 800;"><span class="featured-price-current">$35.00</span> <span class="featured-price-was" style="font-size: 1rem; text-decoration: line-through;">$45.00</span></p>
+                            <a href="products.html" class="btn btn-primary" style="margin-top: 20px;">Book Special Slot</a>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="assets/images/hero-split.png" alt="Mindful Flow Immersion">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Product Categories Section -->
+        <section id="product-categories">
+            <div class="container">
+                <h2 class="section-title text-center">Browse by Practice Style</h2>
+                <div class="card-grid" style="grid-template-columns: repeat(4, minmax(150px, 1fr));">
+                    <div class="card">
+                        <img class="category-card-img"
+                            src="assets/images/vinyasa.png"
+                            alt="Vinyasa Flow" loading="lazy">
+                        <div class="card-content">
+                            <h4>Vinyasa</h4>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="category-card-img"
+                            src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=800&q=80"
+                            alt="Hatha Yoga" loading="lazy">
+                        <div class="card-content">
+                            <h4>Hatha</h4>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="category-card-img"
+                            src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&w=800&q=80"
+                            alt="Yin & Restorative" loading="lazy">
+                        <div class="card-content">
+                            <h4>Restorative</h4>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="category-card-img"
+                            src="assets/images/soundbath.png"
+                            alt="Meditation & Sound" loading="lazy">
+                        <div class="card-content">
+                            <h4>Meditation</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Best Sellers Section -->
+        <section id="best-sellers" style="background-color: var(--bg-alt);">
+            <div class="container">
+                <h2 class="section-title text-center">Popular Member Passes</h2>
+                <div class="card-grid card-grid--three">
+                    <div class="card" style="position: relative;">
+                        <span style="position: absolute; top: 10px; right: 10px; background: var(--soft-terracotta); color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">POPULAR</span>
+                        <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=800&q=80" alt="5-Class Pass Pack">
+                        <div class="card-content">
+                            <h3>5-Class Pass Package</h3>
+                            <p>$99.00</p>
+                            <a href="pricing.html" class="btn btn-secondary">Select Plan</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="assets/images/hero-bg.png" alt="Monthly Unlimited">
+                        <div class="card-content">
+                            <h3>Monthly Unlimited Pass</h3>
+                            <p>$129.00 / month</p>
+                            <a href="pricing.html" class="btn btn-secondary">Select Plan</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="assets/images/soundbath.png" alt="Private Session Pack">
+                        <div class="card-content">
+                            <h3>1-on-1 Private Session</h3>
+                            <p>$85.00 / session</p>
+                            <a href="pricing.html" class="btn btn-secondary">Select Plan</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Customer Reviews Section -->
+        <section id="customer-reviews">
+            <div class="container">
+                <h2 class="section-title text-center">What Our Practitioners Say</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="card-content" style="text-align: left;">
+                            <div style="color: #FBBF24; margin-bottom: 10px;">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p>"The class slot booking system is smooth and effortless. I love being able to select my favorite instructor and style every week."</p>
+                            <p style="margin-top: 15px; font-weight: 700;">— Sarah Jenkins</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content" style="text-align: left;">
+                            <div style="color: #FBBF24; margin-bottom: 10px;">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p>"A serene oasis in the city. The instructors give such attentive alignment feedback during every Vinyasa session."</p>
+                            <p style="margin-top: 15px; font-weight: 700;">— Tom Rivera</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="logo">
+                        <i class="fas fa-spa"></i>
+                        <span>ZenFlow</span>
+                    </div>
+                    <p>Serene space for mindful yoga practice, inner peace, and holistic well-being.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="footer-social-link" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="footer-social-link" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="footer-social-link" title="X" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="products.html">Yoga Styles</a></li>
+                        <li><a href="pricing.html">Memberships</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Classes &amp; Passes</h4>
+                    <ul>
+                        <li><a href="products.html">Vinyasa Flow</a></li>
+                        <li><a href="products.html">Hatha Yoga</a></li>
+                        <li><a href="products.html">Sound Bath</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Visit Us</h4>
+                    <p>hello@yogastudiowellness.com</p>
+                    <p>+1 (555) 389-9642</p>
+                </div>
+            </div>
+            <p>&copy; 2026 ZenFlow. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
