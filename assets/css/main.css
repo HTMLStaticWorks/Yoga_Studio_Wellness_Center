@@ -458,14 +458,21 @@ nav ul li a.active-link {
 /* Stats Section */
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 30px;
     text-align: center;
     background: var(--deep-forest);
     color: var(--warm-ivory);
-    padding: 60px 5%;
+    padding: 40px 5%;
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow);
+}
+
+@media (min-width: 769px) {
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+        padding: 60px 5%;
+    }
 }
 
 [data-theme="dark"] .stats-grid {
@@ -475,7 +482,7 @@ nav ul li a.active-link {
 
 .stat-item h2 {
     font-family: var(--font-heading);
-    font-size: 3.5rem;
+    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
     margin-bottom: 0.25rem;
     color: var(--soft-terracotta);
     font-weight: 600;
@@ -1155,31 +1162,41 @@ footer p.copyright-text, footer > .container > p {
     nav > ul {
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 8px;
         padding: 0 24px;
-        margin-top: 30px;
+        margin-top: 12px;
     }
 
     nav ul li a {
-        font-size: 1.1rem;
+        font-size: 1.15rem;
         font-weight: 600;
-        padding: 14px 18px;
-        border-radius: 12px;
-        background: var(--bg);
+        padding: 10px 4px;
         display: block;
-        border: 1px solid var(--border);
+        color: var(--text);
+        transition: var(--transition);
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active-link {
+        color: var(--accent);
+        transform: translateX(4px);
+    }
+
+    [dir="rtl"] nav ul li a:hover,
+    [dir="rtl"] nav ul li a.active-link {
+        transform: translateX(-4px);
     }
 
     .mobile-nav-actions {
-        margin-top: 20px;
-        padding: 20px 24px 0;
-        border-top: 1px solid var(--border);
+        margin-bottom: 16px;
+        padding: 8px 24px 16px;
+        border-bottom: 1px solid var(--border);
         display: block !important;
     }
 
     .mobile-nav-actions-container {
         display: flex !important;
-        justify-content: space-between !important;
+        justify-content: flex-start !important;
         gap: 12px !important;
     }
 
@@ -1317,4 +1334,302 @@ footer p.copyright-text, footer > .container > p {
 #back-to-top:hover {
     transform: translateY(-4px);
     background-color: var(--deep-forest);
+}
+
+/* Testimonial Cards Layout & Height Increase */
+.testimonial-card {
+    min-height: 300px; /* Increased card height */
+    display: flex;
+    flex-direction: column;
+}
+
+.testimonial-card .card-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    flex-grow: 1;
+    padding: 32px 24px; /* Generous padding */
+}
+
+.testimonial-quote {
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto; /* Push to the bottom */
+}
+
+#testimonials .testimonial-author {
+    justify-content: center;
+}
+
+#customer-reviews .testimonial-author {
+    justify-content: flex-start;
+}
+
+.testimonial-card .testimonial-avatar {
+    width: 50px;
+    height: 50px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+    flex-shrink: 0;
+}
+
+.testimonial-card:hover .testimonial-avatar {
+    transform: none;
+}
+
+.testimonial-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+/* Primary Button on Dark/Sage Backgrounds for Contrast & Visibility */
+.btn-primary-on-dark {
+    background-color: var(--warm-ivory) !important;
+    color: var(--deep-forest) !important;
+    border: 2px solid var(--warm-ivory) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
+}
+
+[data-theme="dark"] .btn-primary-on-dark {
+    background-color: var(--warm-ivory) !important;
+    color: var(--bg-dark) !important;
+    border: 2px solid var(--warm-ivory) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+}
+
+.btn-primary-on-dark:hover {
+    background-color: var(--soft-terracotta) !important;
+    color: #ffffff !important;
+    border-color: var(--soft-terracotta) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201, 143, 114, 0.4) !important;
+}
+
+[data-theme="dark"] .btn-primary-on-dark:hover {
+    background-color: var(--soft-terracotta) !important;
+    color: #ffffff !important;
+    border-color: var(--soft-terracotta) !important;
+}
+
+/* RTL overrides for LTR/English text in the footer */
+[dir="rtl"] .footer-column p {
+    direction: ltr;
+    text-align: right;
+}
+
+[dir="rtl"] .footer-bottom p,
+[dir="rtl"] footer p.copyright-text,
+[dir="rtl"] footer > .container > p {
+    direction: ltr;
+    text-align: center;
+}
+
+/* ==========================================================================
+   Milestones Journey Timeline
+   ========================================================================== */
+.journey-track {
+    position: relative;
+    max-width: 800px;
+    margin: 60px auto 0;
+    padding: 10px 0;
+}
+
+.journey-track::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 120px;
+    width: 2px;
+    background: var(--border);
+    opacity: 0.6;
+}
+
+[data-theme="dark"] .journey-track::before {
+    background: var(--border-dark);
+}
+
+.journey-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 40px;
+    margin-bottom: 50px;
+    position: relative;
+    align-items: flex-start;
+}
+
+.journey-row:last-child {
+    margin-bottom: 0;
+}
+
+/* Bullet Point on the Vertical Line */
+.journey-row::after {
+    content: '';
+    position: absolute;
+    left: 120px;
+    top: 8px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--bg);
+    transform: translateX(-50%);
+    z-index: 3;
+    transition: var(--transition);
+}
+
+[data-theme="dark"] .journey-row::after {
+    border-color: var(--bg-dark);
+}
+
+.journey-row:hover::after {
+    background: var(--primary);
+    transform: translateX(-50%) scale(1.2);
+}
+
+.journey-row__meta {
+    text-align: right;
+    padding-top: 2px;
+}
+
+/* Separate Color for Year badge in both themes */
+.journey-year-badge {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent); /* Terracotta */
+    display: inline-block;
+    transition: var(--transition);
+}
+
+.journey-year-badge--today {
+    font-size: 0.85rem;
+    font-family: var(--font-body);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    background-color: var(--primary);
+    color: var(--warm-ivory) !important;
+    padding: 4px 10px;
+    border-radius: 50px;
+    text-align: center;
+}
+
+[data-theme="dark"] .journey-year-badge--today {
+    background-color: var(--secondary);
+    color: var(--bg-dark) !important;
+}
+
+.journey-row__body {
+    background: var(--card);
+    padding: 24px 30px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+[data-theme="dark"] .journey-row__body {
+    background: var(--card-dark);
+    border-color: var(--border-dark);
+}
+
+.journey-row:hover .journey-row__body {
+    transform: translateX(5px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-hover);
+}
+
+.journey-row__body h3 {
+    margin-bottom: 8px;
+    font-size: 1.35rem;
+    color: var(--heading-color);
+}
+
+.journey-row__body p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* RTL overrides for Journey Timeline */
+[dir="rtl"] .journey-track::before {
+    left: auto;
+    right: 120px;
+}
+
+[dir="rtl"] .journey-row::after {
+    left: auto;
+    right: 120px;
+    transform: translateX(50%);
+}
+
+[dir="rtl"] .journey-row:hover::after {
+    transform: translateX(50%) scale(1.2);
+}
+
+[dir="rtl"] .journey-row__meta {
+    text-align: left;
+}
+
+[dir="rtl"] .journey-row:hover .journey-row__body {
+    transform: translateX(-5px);
+}
+
+/* Center the 4th card in the "How Your Practice Begins" grid when it is a 3-column layout (including 1024px views) */
+@media (min-width: 901px) and (max-width: 1330px) {
+    #how-it-works .card-grid .card:nth-child(4),
+    #why-choose-us .card-grid .card:nth-child(4),
+    #wellness-programs-grid .card-grid .card:nth-child(4) {
+        grid-column: 2;
+    }
+}
+
+/* Center last card in 3-card sections on 2-column layouts (like 768px view) */
+@media (max-width: 899px) and (min-width: 551px) {
+    #about-mission-vision .card-grid .card:nth-child(3),
+    #our-team .card-grid .card:nth-child(3),
+    #studio-serves .card-grid .card:nth-child(3),
+    #benefits-comparison .card-grid .card:nth-child(3),
+    #usage-grid .card-grid .card:nth-child(3) {
+        grid-column: span 2;
+        max-width: 320px;
+        margin: 0 auto;
+        width: 100%;
+    }
+}
+
+/* Collapse "The Story" and "Philosophy & Space" grids on mobile, tablet, and 1024px views, and place image first */
+@media (max-width: 1024px) {
+    #our-story .card-grid,
+    #detailed-mission .card-grid {
+        grid-template-columns: 1fr !important;
+        gap: 30px !important;
+    }
+
+    #our-story .card-grid > div:first-child,
+    #detailed-mission .card-grid > div:last-child {
+        order: 1 !important;
+    }
+
+    #our-story .card-grid > div:last-child,
+    #detailed-mission .card-grid > div:first-child {
+        order: 2 !important;
+    }
+}
+
+/* Ensure instructor cards maintain a clean portrait aspect ratio */
+#our-team .card img {
+    aspect-ratio: 4 / 5 !important;
+    object-fit: cover !important;
 }

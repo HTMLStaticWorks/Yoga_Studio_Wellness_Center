@@ -785,12 +785,13 @@
 
 .contact-hero-conversion__btn {
     width: fit-content;
-    opacity: 0;
-    animation: fadeInUpStagger 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+    opacity: 1;
+    animation: fadeInUpStagger 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .contact-hero-conversion__btn:hover {
+    opacity: 1;
     transform: translateY(-3px) scale(1.02);
     animation: ctaGlow 2s infinite;
 }
@@ -836,6 +837,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 20%;
     opacity: 1;
     animation: slowZoom 25s ease-in-out infinite alternate;
 }

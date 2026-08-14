@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="light" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -82,6 +82,16 @@
             font-size: 1rem;
             font-weight: 700;
         }
+
+        /* Center last card in "Popular Member Passes" section on 2-column layouts (like 768px view) */
+        @media (max-width: 899px) and (min-width: 551px) {
+            #best-sellers .card-grid .card:nth-child(3) {
+                grid-column: span 2;
+                max-width: 320px;
+                margin: 0 auto;
+                width: 100%;
+            }
+        }
     </style>
     <script src="assets/js/heroes.js" defer></script>
 </head>
@@ -121,7 +131,7 @@
 
     <main>
         <!-- Redesigned Page 3 Classes Hero: Cinematic Breath-Sync Sanctuary Hero -->
-        <section class="classes-hero-cinematic" style="background-image: url('assets/images/hero-bg.png');">
+        <section class="classes-hero-cinematic" style="background-image: url('https://images.unsplash.com/photo-1508672019048-805c876b67e2?auto=format&fit=crop&w=1920&q=80');">
             <!-- Breathing Guide Animated Elements -->
             <div class="breath-sync-container">
                 <div class="breath-sync-ripple ripple-1"></div>
@@ -157,7 +167,7 @@
                 <div class="card-grid card-grid--three">
                     <!-- Product 1 -->
                     <div class="card">
-                        <img src="assets/images/vinyasa.png" alt="Vinyasa Flow">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYYXpW8opgVc_XuP0ygroDuCzQ_Ei6OLaDbrhyUT326Pllu9Q5h7RoiXzN&s=10" alt="Vinyasa Flow">
                         <div class="card-content">
                             <h3>Vinyasa Flow Session</h3>
                             <p style="color: var(--secondary); font-weight: 700; font-size: 1.2rem;">$25.00 / Session</p>
@@ -169,7 +179,7 @@
                     </div>
                     <!-- Product 2 -->
                     <div class="card">
-                        <img src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=800&q=80" alt="Serene Hatha Yoga">
+                        <img src="https://t3.ftcdn.net/jpg/01/59/47/24/360_F_159472423_kPS5tQLHJnipimJgdHw250rJ9wioTMs3.jpg" alt="Serene Hatha Yoga">
                         <div class="card-content">
                             <h3>Serene Hatha Yoga</h3>
                             <p style="color: var(--secondary); font-weight: 700; font-size: 1.2rem;">$22.00 / Session</p>
@@ -181,7 +191,7 @@
                     </div>
                     <!-- Product 3 -->
                     <div class="card">
-                        <img src="assets/images/soundbath.png" alt="Yin Yoga Sound Bath">
+                        <img src="https://t3.ftcdn.net/jpg/03/36/22/12/360_F_336221200_6e8nw7guoVczNM1JyMu6aWoZ4gBGSmpP.jpg" alt="Yin Yoga Sound Bath">
                         <div class="card-content">
                             <h3>Yin Yoga &amp; Sound Bath</h3>
                             <p style="color: var(--secondary); font-weight: 700; font-size: 1.2rem;">$30.00 / Session</p>
@@ -193,7 +203,7 @@
                     </div>
                     <!-- Product 4 -->
                     <div class="card">
-                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80" alt="Hot Power Vinyasa">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRP3u5kd0pXIp8q2NaF-BSuChhe8dKkoQ84ITWfh_rSCc5ixlznZl9YJL0&s=10" alt="Hot Power Vinyasa">
                         <div class="card-content">
                             <h3>Hot Power Vinyasa</h3>
                             <p style="color: var(--secondary); font-weight: 700; font-size: 1.2rem;">$28.00 / Session</p>
@@ -205,7 +215,7 @@
                     </div>
                     <!-- Product 5 -->
                     <div class="card">
-                        <img src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&w=800&q=80" alt="Restorative & Pranayama">
+                        <img src="https://images.squarespace-cdn.com/content/v1/60ac0e06e76b4732906b763f/1683843268963-J95ETOBM8BC9KVG40NFU/tcn-home-page_mobile.jpg?format=2500w" alt="Restorative & Pranayama">
                         <div class="card-content">
                             <h3>Restorative &amp; Pranayama</h3>
                             <p style="color: var(--secondary); font-weight: 700; font-size: 1.2rem;">$24.00 / Session</p>
@@ -217,7 +227,7 @@
                     </div>
                     <!-- Product 6 -->
                     <div class="card">
-                        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80" alt="Ashtanga Primary Flow">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTPut3GRJxwwXiwt5drXF94HzBmDDSR9fn6YwF123F4hwlHngxrwxIKNk&s=10" alt="Ashtanga Primary Flow">
                         <div class="card-content">
                             <h3>Ashtanga Primary Flow</h3>
                             <p style="color: var(--secondary); font-weight: 700; font-size: 1.2rem;">$26.00 / Session</p>
@@ -245,7 +255,7 @@
                         </div>
                     </div>
                     <div>
-                        <img src="assets/images/hero-split.png" alt="Mindful Flow Immersion">
+                        <img src="https://img.magnific.com/premium-photo/meditation-lotus-pose-coach-with-class-studio-balance-spirituality-mindfulness-namaste-zen-group-women-yoga-session-calm-relax-posture-wellness-mat_590464-448414.jpg?semt=ais_test_b&w=740&q=80" alt="Mindful Flow Immersion">
                     </div>
                 </div>
             </div>
@@ -266,7 +276,7 @@
                     </div>
                     <div class="card">
                         <img class="category-card-img"
-                            src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=800&q=80"
+                            src="https://media.istockphoto.com/id/1483989816/photo/adult-arab-male-with-a-ponytail-meditating-in-a-yoga-class.jpg?s=612x612&w=0&k=20&c=FTkO8dit_ZWB_9mUk2bmkELm2mpC-NqH82nCmK1Wx6M="
                             alt="Hatha Yoga" loading="lazy">
                         <div class="card-content">
                             <h4>Hatha</h4>
@@ -274,7 +284,7 @@
                     </div>
                     <div class="card">
                         <img class="category-card-img"
-                            src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&w=800&q=80"
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBXFT3t4rlQasLER--mQA8nyOk3OCeRObExBqZfiODMjbXmevWNMBNew&s=10"
                             alt="Yin & Restorative" loading="lazy">
                         <div class="card-content">
                             <h4>Restorative</h4>
@@ -282,7 +292,7 @@
                     </div>
                     <div class="card">
                         <img class="category-card-img"
-                            src="assets/images/soundbath.png"
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8UZ3sHGdo5covmGu62vuPNcazK5YtRvnZZUXrnbZIyg&s=10"
                             alt="Meditation & Sound" loading="lazy">
                         <div class="card-content">
                             <h4>Meditation</h4>
@@ -299,7 +309,7 @@
                 <div class="card-grid card-grid--three">
                     <div class="card" style="position: relative;">
                         <span style="position: absolute; top: 10px; right: 10px; background: var(--soft-terracotta); color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">POPULAR</span>
-                        <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=800&q=80" alt="5-Class Pass Pack">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfB4mO9l4i_Ed54EERa-_maynbsWThnB4H1OuppCb-fwK-u77T3zGnA2Ta&s=10" alt="5-Class Pass Pack">
                         <div class="card-content">
                             <h3>5-Class Pass Package</h3>
                             <p>$99.00</p>
@@ -315,7 +325,7 @@
                         </div>
                     </div>
                     <div class="card">
-                        <img src="assets/images/soundbath.png" alt="Private Session Pack">
+                        <img src="https://hips.hearstapps.com/hmg-prod/images/female-instructor-with-yoga-class-in-the-gym-royalty-free-image-700718696-1561407106.jpg?crop=0.668xw:1.00xh;0.153xw,0&resize=640:*" alt="Private Session Pack">
                         <div class="card-content">
                             <h3>1-on-1 Private Session</h3>
                             <p>$85.00 / session</p>
@@ -331,22 +341,28 @@
             <div class="container">
                 <h2 class="section-title text-center">What Our Practitioners Say</h2>
                 <div class="card-grid">
-                    <div class="card">
+                    <div class="card testimonial-card">
                         <div class="card-content" style="text-align: left;">
                             <div style="color: #FBBF24; margin-bottom: 10px;">
                                 <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                             </div>
-                            <p>"The class slot booking system is smooth and effortless. I love being able to select my favorite instructor and style every week."</p>
-                            <p style="margin-top: 15px; font-weight: 700;">— Sarah Jenkins</p>
+                            <p class="testimonial-quote">"The class slot booking system is smooth and effortless. I love being able to select my favorite instructor and style every week."</p>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150&q=80" alt="Sarah Jenkins" class="testimonial-avatar">
+                                <span class="testimonial-name">Sarah Jenkins</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="card">
+                    <div class="card testimonial-card">
                         <div class="card-content" style="text-align: left;">
                             <div style="color: #FBBF24; margin-bottom: 10px;">
                                 <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                             </div>
-                            <p>"A serene oasis in the city. The instructors give such attentive alignment feedback during every Vinyasa session."</p>
-                            <p style="margin-top: 15px; font-weight: 700;">— Tom Rivera</p>
+                            <p class="testimonial-quote">"A serene oasis in the city. The instructors give such attentive alignment feedback during every Vinyasa session."</p>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&h=150&q=80" alt="Tom Rivera" class="testimonial-avatar">
+                                <span class="testimonial-name">Tom Rivera</span>
+                            </div>
                         </div>
                     </div>
                 </div>

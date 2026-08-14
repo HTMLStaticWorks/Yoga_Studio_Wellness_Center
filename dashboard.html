@@ -49,7 +49,7 @@
                     <i class="fas fa-bars"></i>
                 </button>
                 <div style="min-width: 0; overflow: hidden;">
-                    <h1 style="margin: 0; font-size: 1.1rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Member Dashboard</h1>
+                    <h1 class="dashboard-header-title" style="margin: 0; font-size: 1.1rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Member Dashboard</h1>
                 </div>
             </div>
             <div class="dashboard-topbar-actions" style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
@@ -420,6 +420,13 @@
         });
     </script>
     <style>
+        /* Desktop View Styles */
+        @media (min-width: 901px) {
+            .dashboard-header-title {
+                font-size: 1.8rem !important;
+            }
+        }
+
         /* Dashboard Mobile & Tablet Centering */
         @media (max-width: 900px) {
             .dashboard-content {
