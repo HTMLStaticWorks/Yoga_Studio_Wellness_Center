@@ -10,12 +10,12 @@
     --soft-sand: #E9E2D4;
 
     /* Light Mode Tokens (70% Warm Ivory / Soft Sand, 20% Sage/Deep Forest, 10% Soft Terracotta) */
-    --bg-light: #F7F3EA;
-    --bg-alt-light: #E9E2D4;
+    --bg-light: #ffffff;
+    --bg-alt-light: #f8f9fa;
     --text-light: #26332D;
     --text-muted-light: #5A6E64;
-    --card-light: #E9E2D4;
-    --border-light: #D8CFBF;
+    --card-light: #ffffff;
+    --border-light: #e2e8f0;
     --heading-light: #29483A;
 
     /* Dark Mode Tokens (Sophisticated Evening Wellness) */
@@ -221,6 +221,10 @@ h4 {
     color: #17251F;
 }
 
+.section-cta-band {
+    text-align: center;
+}
+
 /* Secondary outline on dark surfaces (Hero, CTA bands) */
 .hero .btn-secondary,
 .section-cta-band .btn-secondary,
@@ -243,7 +247,7 @@ h4 {
 
 /* Header */
 header {
-    background-color: rgba(247, 243, 234, 0.92);
+    background-color: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     position: sticky;
@@ -468,10 +472,18 @@ nav ul li a.active-link {
     box-shadow: var(--shadow);
 }
 
-@media (min-width: 769px) {
+@media (min-width: 1025px) {
     .stats-grid {
         grid-template-columns: repeat(4, 1fr);
         padding: 60px 5%;
+    }
+}
+
+@media (max-width: 1024px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 24px;
+        padding: 40px 5%;
     }
 }
 
@@ -556,6 +568,10 @@ nav ul li a.active-link {
     flex-direction: column;
     gap: 12px;
     flex-grow: 1;
+}
+
+.card-content > .btn {
+    margin-top: auto;
 }
 
 .card-content h3 {
@@ -861,6 +877,11 @@ footer {
 [data-theme="dark"] .footer-column p, 
 [data-theme="dark"] .footer-column ul a {
     color: var(--text-muted-dark);
+}
+
+.footer-column p i {
+    margin-inline-end: 10px;
+    color: var(--accent);
 }
 
 .footer-column ul li + li {
@@ -1338,7 +1359,7 @@ footer p.copyright-text, footer > .container > p {
 
 /* Testimonial Cards Layout & Height Increase */
 .testimonial-card {
-    min-height: 300px; /* Increased card height */
+    min-height: auto;
     display: flex;
     flex-direction: column;
 }
@@ -1346,7 +1367,7 @@ footer p.copyright-text, footer > .container > p {
 .testimonial-card .card-content {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     height: 100%;
     flex-grow: 1;
     padding: 32px 24px; /* Generous padding */
@@ -1363,7 +1384,7 @@ footer p.copyright-text, footer > .container > p {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-top: auto; /* Push to the bottom */
+    margin-top: 0;
 }
 
 #testimonials .testimonial-author {
@@ -1419,10 +1440,79 @@ footer p.copyright-text, footer > .container > p {
 [data-theme="dark"] .btn-primary-on-dark:hover {
     background-color: var(--soft-terracotta) !important;
     color: #ffffff !important;
-    border-color: var(--soft-terracotta) !important;
+}
+
+/* FAQ Accordion Component */
+.faq-accordion-container {
+    max-width: 800px;
+    margin: 40px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.faq-accordion-item {
+    background-color: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+}
+
+.faq-accordion-item[open] {
+    border-color: var(--secondary);
+    box-shadow: var(--shadow-hover);
+}
+
+.faq-accordion-header {
+    list-style: none;
+    padding: 20px 24px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: var(--font-heading);
+    color: var(--heading-color);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    transition: color 0.3s ease;
+}
+
+.faq-accordion-header::-webkit-details-marker,
+.faq-accordion-header::marker {
+    display: none;
+}
+
+.faq-accordion-header:hover {
+    color: var(--secondary);
+}
+
+.faq-icon {
+    color: var(--secondary);
+    font-size: 0.95rem;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+    margin-inline-start: 15px;
+}
+
+.faq-accordion-item[open] .faq-icon {
+    transform: rotate(180deg);
+}
+
+.faq-accordion-body {
+    padding: 0 24px 22px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-size: 0.98rem;
 }
 
 /* RTL overrides for LTR/English text in the footer */
+[dir="rtl"] footer {
+    text-align: right;
+}
+
 [dir="rtl"] .footer-column p {
     direction: ltr;
     text-align: right;
@@ -1597,13 +1687,16 @@ footer p.copyright-text, footer > .container > p {
 
 /* Center last card in 3-card sections on 2-column layouts (like 768px view) */
 @media (max-width: 899px) and (min-width: 551px) {
+    #testimonials .card-grid .card:nth-child(3),
+    #testimonials .card-grid--three .card:nth-child(3),
+    .card-grid--three > .card:nth-child(3):last-child,
     #about-mission-vision .card-grid .card:nth-child(3),
     #our-team .card-grid .card:nth-child(3),
     #studio-serves .card-grid .card:nth-child(3),
     #benefits-comparison .card-grid .card:nth-child(3),
     #usage-grid .card-grid .card:nth-child(3) {
         grid-column: span 2;
-        max-width: 320px;
+        max-width: 380px;
         margin: 0 auto;
         width: 100%;
     }
@@ -1615,6 +1708,25 @@ footer p.copyright-text, footer > .container > p {
     #detailed-mission .card-grid {
         grid-template-columns: 1fr !important;
         gap: 30px !important;
+    }
+
+    #our-story,
+    #detailed-mission {
+        padding: 50px 5% !important;
+    }
+
+    #our-story img {
+        height: 320px !important;
+        object-fit: cover !important;
+        object-position: top center !important;
+        width: 100% !important;
+    }
+
+    #detailed-mission img {
+        height: 320px !important;
+        object-fit: cover !important;
+        object-position: center !important;
+        width: 100% !important;
     }
 
     #our-story .card-grid > div:first-child,
