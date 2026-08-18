@@ -1211,9 +1211,9 @@ footer p.copyright-text, footer > .container > p {
     }
 
     .mobile-nav-actions {
-        margin-bottom: 16px;
-        padding: 8px 24px 16px;
-        border-bottom: 1px solid var(--border);
+        margin-top: 16px;
+        padding: 16px 24px 8px;
+        border-top: 1px solid var(--border);
         display: block !important;
     }
 

@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (!container.children.length) return;
         mobileActions.appendChild(container);
-        navMenu.insertBefore(mobileActions, navMenu.firstChild);
+        navMenu.appendChild(mobileActions);
     };
 
     document.querySelectorAll('.rtl-toggle-btn, #rtl-toggle').forEach((btn) => {
