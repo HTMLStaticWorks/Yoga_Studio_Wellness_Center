@@ -332,8 +332,20 @@ nav ul li a.active-link {
 .nav-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
     flex-shrink: 0;
+}
+
+.nav-btn {
+    padding: 8px 20px !important;
+    font-size: 0.9rem !important;
+    min-width: auto !important;
+    border-radius: 30px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    font-weight: 600 !important;
 }
 
 /* Hide mobile-nav-actions and hamburger menu-toggle on desktop viewports */
@@ -832,16 +844,18 @@ nav ul li a.active-link {
 
 /* Footer */
 footer {
-    background-color: var(--deep-forest);
-    color: var(--warm-ivory);
+    background-color: var(--soft-sand);
+    color: var(--text-light);
     padding: 80px 5% 30px;
     text-align: left;
     transition: var(--transition);
+    border-top: 1px solid rgba(38, 51, 45, 0.1);
 }
 
 [data-theme="dark"] footer {
     background-color: #111C18;
     color: var(--text-dark);
+    border-top-color: transparent;
 }
 
 .footer-grid {
@@ -855,7 +869,7 @@ footer {
     font-family: var(--font-heading);
     font-size: 1.4rem;
     margin-bottom: 1.4rem;
-    color: var(--warm-ivory);
+    color: var(--heading-light);
     font-weight: 600;
 }
 
@@ -864,12 +878,16 @@ footer {
 }
 
 .footer-column .logo {
-    color: var(--warm-ivory);
+    color: var(--heading-light);
     margin-bottom: 1rem;
 }
 
+[data-theme="dark"] .footer-column .logo {
+    color: var(--text-dark);
+}
+
 .footer-column p, .footer-column ul a {
-    color: rgba(247, 243, 234, 0.85);
+    color: var(--text-muted-light);
     font-size: 0.95rem;
     line-height: 1.7;
 }
@@ -905,9 +923,14 @@ footer {
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    border: 1px solid rgba(247, 243, 234, 0.25);
-    color: var(--warm-ivory);
+    border: 1px solid rgba(38, 51, 45, 0.25);
+    color: var(--heading-light);
     transition: var(--transition);
+}
+
+[data-theme="dark"] .footer-social-link {
+    border-color: rgba(247, 243, 234, 0.25);
+    color: var(--warm-ivory);
 }
 
 .footer-social-link:hover {
@@ -919,10 +942,16 @@ footer {
 
 footer p.copyright-text, footer > .container > p {
     text-align: center;
-    border-top: 1px solid rgba(247, 243, 234, 0.15);
+    border-top: 1px solid rgba(38, 51, 45, 0.12);
     padding-top: 24px;
     font-size: 0.9rem;
-    opacity: 0.8;
+    color: var(--text-muted-light);
+}
+
+[data-theme="dark"] footer p.copyright-text, 
+[data-theme="dark"] footer > .container > p {
+    border-top-color: rgba(247, 243, 234, 0.15);
+    color: var(--text-muted-dark);
 }
 
 /* Dashboard Styles */

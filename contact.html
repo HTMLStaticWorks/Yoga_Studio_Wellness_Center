@@ -16,6 +16,7 @@
             grid-template-columns: 1fr 1fr;
             gap: 50px;
             margin-top: 40px;
+            align-items: start;
         }
         .contact-form {
             background: var(--card);
@@ -23,6 +24,7 @@
             border-radius: var(--radius);
             border: 1px solid var(--border);
             box-shadow: var(--shadow);
+            align-self: start;
         }
         .contact-form h2 {
             font-family: var(--font-heading);
@@ -79,7 +81,7 @@
         }
         .map-placeholder {
             width: 100%;
-            height: 300px;
+            height: 240px;
             background-color: var(--bg-alt);
             border-radius: var(--radius);
             overflow: hidden;
@@ -151,15 +153,13 @@
             </ul>
         </nav>
         <div class="nav-actions">
-            <a href="login.html" class="icon-btn" title="Profile / Login">
-                <i class="fas fa-user"></i>
-            </a>
             <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
                 <i class="fas fa-moon"></i>
             </button>
             <button class="icon-btn" id="rtl-toggle" title="Toggle RTL">
                 <i class="fas fa-right-left"></i>
             </button>
+            <a href="login.html" class="btn btn-primary nav-btn">Login</a>
             <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" type="button">
                 <i class="fas fa-bars" aria-hidden="true"></i>
             </button>
@@ -196,6 +196,7 @@
             <div class="container">
                 <div class="contact-container">
                     <div class="contact-form">
+                        <h2>Send Us a Message</h2>
                         <form action="#">
                             <div class="form-group">
                                 <label for="name">Full Name</label>

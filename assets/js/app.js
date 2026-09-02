@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const container = document.createElement('div');
         container.className = 'mobile-nav-actions-container';
 
-        desktopActions.querySelectorAll('a.icon-btn, button.icon-btn').forEach((source) => {
+        desktopActions.querySelectorAll('a.icon-btn, button.icon-btn, a.btn').forEach((source) => {
             if (source.id === 'menu-toggle') return;
 
             const tagName = source.tagName.toLowerCase();

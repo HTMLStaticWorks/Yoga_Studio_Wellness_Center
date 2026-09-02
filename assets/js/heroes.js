@@ -1,4 +1,4 @@
-/**
+2q/**
  * JavaScript animations and particle effects for redesigned Premium Hero sections.
  * Yoga Studio & Wellness Center
  */
